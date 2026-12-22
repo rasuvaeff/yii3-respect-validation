@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- **Internal:** CI runs PHP 8.6 as a regular matrix entry (#17): the job drops
+  `--ignore-platform-req` and runs the full 8.6 script (validate, normalize,
+  psalm, test), unlocked by `yiisoft/validator` 2.6.3. The BC job carries the
+  template script: advisory ignore-list propagation (ER-050) and tolerance for
+  an intentional compatibility boundary. No user-facing change — the `>=8.5`
+  contract already covers 8.6.
+
 ## 1.0.2 — 2026-11-23
 
 - Require `yiisoft/validator` ^2.6.2 for the fix to [GHSA-c4w6-v59v-38v5](https://github.com/yiisoft/validator/security/advisories/GHSA-c4w6-v59v-38v5).
